@@ -37,6 +37,25 @@
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.lord.18eu.sky"
   },
   {
+    "packageName": "dev.claudea.threexchina",
+    "name": "3xChina",
+    "version": 1,
+    "baseUrl": "https://3xchina.page",
+    "description": "3xChina Chinese adult videos (fix 2026-11-28)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "en",
+      "zh"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.threexchina.sky"
+  },
+  {
     "packageName": "dev.lord.adulttvchannels",
     "name": "AdultTvChannels",
     "version": 1,
