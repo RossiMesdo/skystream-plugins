@@ -252,7 +252,7 @@
     "name": "KanAV",
     "version": 1,
     "baseUrl": "https://kanav.ad",
-    "description": "KanAV Japanese and Chinese AV catalog (fix 2026-11-28)",
+    "description": "KanAV Japanese and Chinese AV catalog (fix 2026-11-29)",
     "authors": [
       "Claude-A"
     ],
