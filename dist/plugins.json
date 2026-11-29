@@ -530,6 +530,30 @@
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.codex.viet69.sky"
   },
   {
+    "packageName": "dev.claudea.vnshow",
+    "name": "VnShow",
+    "version": 1,
+    "baseUrl": "https://s1.vnchich.vip",
+    "domains": [
+      {
+        "name": "s1.vnchich.vip",
+        "url": "https://s1.vnchich.vip"
+      }
+    ],
+    "description": "VnShow Vietnamese adult video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.vnshow.sky"
+  },
+  {
     "packageName": "dev.lord.whoreshub",
     "name": "Whoreshub",
     "version": 1,
