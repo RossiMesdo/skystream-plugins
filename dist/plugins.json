@@ -230,6 +230,24 @@
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.lord.javHD.sky"
   },
   {
+    "packageName": "dev.claudea.javopen",
+    "name": "JavOpen",
+    "version": 1,
+    "baseUrl": "https://javopen.co",
+    "description": "JavOpen Japanese adult video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "en"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.javopen.sky"
+  },
+  {
     "packageName": "dev.lord.javtiful",
     "name": "Javtiful",
     "version": 4,
@@ -417,6 +435,24 @@
     ],
     "isAdult": true,
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.ngochoanggod.pornmz.sky"
+  },
+  {
+    "packageName": "dev.claudea.rapelust",
+    "name": "RapeLust",
+    "version": 1,
+    "baseUrl": "https://rapelust.com",
+    "description": "RapeLust adult video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "en"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.rapelust.sky"
   },
   {
     "packageName": "dev.lord.rphang",
