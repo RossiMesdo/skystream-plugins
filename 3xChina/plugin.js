@@ -226,7 +226,7 @@
                         season: 1,
                         episode: 1,
                         posterUrl: posterUrl || undefined
-                    })]
+                    }))
                 })
             });
         } catch (e) {
