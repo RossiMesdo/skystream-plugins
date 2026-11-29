@@ -133,9 +133,9 @@
         return unpacked;
     }
 
-    function extractStreamUrl(unpacked, playerUrl) {
+    function extractStreamUrls(unpacked, playerUrl) {
         const linksBlock = unpacked.match(/\b(?:var|let|const)\s+links\s*=\s*(\{[^{}]*\})/);
-        if (!linksBlock) return "";
+        if (!linksBlock) return [];
 
         const links = {};
         const linkPattern = /["'](hls\d+)["']\s*:\s*["']([^"']+)["']/g;
@@ -143,13 +143,19 @@
         while ((match = linkPattern.exec(linksBlock[1]))) links[match[1]] = match[2];
 
         const sourceExpression = unpacked.match(/sources\s*:\s*\[\s*\{\s*file\s*:\s*([^,}\]]+)/);
-        const preferred = sourceExpression
+        const configured = sourceExpression
             ? Array.from(sourceExpression[1].matchAll(/links\.(hls\d+)/g), entry => entry[1])
             : ["hls4", "hls3", "hls2"];
-        for (const key of preferred) {
-            if (links[key]) return fixUrl(links[key], playerUrl);
-        }
-        return "";
+        const preferred = ["hls3", "hls2", "hls4", ...configured];
+        const seen = new Set();
+        return preferred
+            .filter(key => {
+                if (!links[key] || seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            })
+            .map(key => ({ key, url: fixUrl(links[key], playerUrl) }))
+            .filter(link => link.url);
     }
 
     async function getHome(cb) {
@@ -256,16 +262,16 @@
             if (!playerRes?.body) return cb({ success: false, errorCode: "PLAYER_OFFLINE" });
 
             const unpacked = unpackPlayerConfig(playerRes.body);
-            const streamUrl = extractStreamUrl(unpacked, playerUrl);
-            if (!streamUrl) {
+            const streams = extractStreamUrls(unpacked, playerUrl);
+            if (!streams.length) {
                 return cb({ success: false, errorCode: "STREAM_NOT_FOUND", message: "Không trích xuất được HLS" });
             }
 
             cb({
                 success: true,
-                data: [new StreamResult({
+                data: streams.map(({ key, url: streamUrl }) => new StreamResult({
                     url: streamUrl,
-                    source: "3xChina",
+                    source: `3xChina ${key.toUpperCase()}`,
                     quality: "Auto",
                     headers: {
                         "Referer": playerUrl,
