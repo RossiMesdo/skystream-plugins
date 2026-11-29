@@ -5,3 +5,4 @@
 - Viet69 có thể trả link Googlevideo trong HTML Blogger với dấu ngoặc được mã hóa thành `&quot;`; giải mã dấu phân cách và neo regex vào hostname để tránh lấy nhầm cả chuỗi HTML làm URL phát.
 - 3xChina dùng player HGCloud chuyển tiếp sang Audinifer; giải mã cấu hình JWPlayer dạng Dean Edwards để lấy URL HLS mới mỗi lượt phát.
 - Player 3xChina có thể trả HLS4 với segment ảnh; ưu tiên các nguồn dự phòng HLS3/HLS2 mà player gốc tự chuyển sang khi HLS4 lỗi.
+- VnShow chạy PeerTube tại s1.vnchich.vip; dùng /api/v1 cho danh sách, tìm kiếm và chi tiết. Bỏ qua file có nhãn Audio only; nchichv2.top hiện trả trang Cloudron 404.
