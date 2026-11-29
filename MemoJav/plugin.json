@@ -1,7 +1,7 @@
 {
   "packageName": "dev.claudea.memojav",
   "name": "MemoJav",
-  "version": 1,
+  "version": 2,
   "baseUrl": "https://memojav.org",
   "domains": [
     { "name": "memojav.org", "url": "https://memojav.org" },

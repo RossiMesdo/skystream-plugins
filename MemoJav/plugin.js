@@ -5,10 +5,13 @@
         "User-Agent": USER_AGENT,
         "Referer": BASE_URL + "/"
     };
+    const MAX_HOME_PAGES = 5;
+    const SEARCH_PAGES = 5;
 
     const CATEGORIES = [
-        { name: "New Videos", path: "/video/" },
-        { name: "Best Videos", path: "/best/" }
+        { name: "Hot Videos", path: "/", maxPages: 1 },
+        { name: "New Videos", path: "/video/", maxPages: MAX_HOME_PAGES },
+        { name: "Best Videos", path: "/best/", maxPages: MAX_HOME_PAGES }
     ];
 
     function fixUrl(url) {
@@ -31,14 +34,16 @@
         });
     }
 
+    function parseItem(card) {
+        const link = fixUrl(card.getAttribute("href") || "");
+        const title = card.querySelector(".video-title")?.textContent?.trim()
+            || card.getAttribute("aria-label")?.trim();
+        const poster = fixUrl(card.querySelector("img.video-poster")?.getAttribute("src") || "");
+        return makeItem(title, link, poster);
+    }
+
     function parseItems(doc) {
-        return Array.from(doc.querySelectorAll("a.video-item")).map(card => {
-            const link = fixUrl(card.getAttribute("href") || "");
-            const title = card.querySelector(".video-title")?.textContent?.trim()
-                || card.getAttribute("aria-label")?.trim();
-            const poster = fixUrl(card.querySelector("img.video-poster")?.getAttribute("src") || "");
-            return makeItem(title, link, poster);
-        }).filter(Boolean);
+        return Array.from(doc.querySelectorAll("a.video-item")).map(parseItem).filter(Boolean);
     }
 
     function getMeta(doc, selector) {
@@ -56,7 +61,32 @@
                 if (!response || response.status !== 200) {
                     throw new Error(`Unable to load ${category.name}`);
                 }
-                return [category.name, parseItems(await parseHtml(response.body))];
+                const firstPage = await parseHtml(response.body);
+                const items = parseItems(firstPage);
+                const totalPages = Number.parseInt(
+                    firstPage.querySelector(".inputNumber_nav")?.getAttribute("max") || "1",
+                    10
+                );
+                const pageLimit = Number.isFinite(totalPages)
+                    ? Math.min(category.maxPages, Math.max(1, totalPages))
+                    : 1;
+                const additionalPages = await Promise.all(
+                    Array.from({ length: pageLimit - 1 }, (_, index) => index + 2).map(async page => {
+                        const pageResponse = await http_get(makePageUrl(category.path, page), HEADERS);
+                        if (!pageResponse || pageResponse.status !== 200) {
+                            throw new Error(`Unable to load ${category.name} page ${page}`);
+                        }
+                        return parseItems(await parseHtml(pageResponse.body));
+                    })
+                );
+                const seen = new Set(items.map(item => item.url));
+                additionalPages.flat().forEach(item => {
+                    if (!seen.has(item.url)) {
+                        seen.add(item.url);
+                        items.push(item);
+                    }
+                });
+                return [category.name, items];
             }));
             const data = {};
             sections.forEach(([name, items]) => {
@@ -76,50 +106,117 @@
         return relative ? BASE_URL + relative[0] : "";
     }
 
-    async function search(query, cb) {
-        try {
-            const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(`site:memojav.org ${query}`)}`;
-            const response = await http_get(searchUrl, {
-                "User-Agent": USER_AGENT,
-                "Referer": "https://www.google.com/"
-            });
-            if (!response || response.status !== 200) {
-                throw new Error("Unable to search MemoJav");
+    async function makeSearchItemFromPage(url, fallbackTitle) {
+        const page = await http_get(url, HEADERS);
+        if (!page || page.status !== 200) return null;
+        const detail = await parseHtml(page.body);
+        const title = detail.querySelector("h1")?.textContent?.trim()
+            || getMeta(detail, "meta[property='og:title']")
+            || fallbackTitle;
+        const poster = fixUrl(
+            getMeta(detail, "meta[property='og:image']")
+            || detail.querySelector("img.video-poster")?.getAttribute("src")
+        );
+        return makeItem(title, url, poster);
+    }
+
+    async function searchGoogle(query) {
+        const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(`${query} site:memojav.org`)}`;
+        const response = await http_get(searchUrl, {
+            "User-Agent": USER_AGENT,
+            "Referer": "https://www.google.com/"
+        });
+        if (!response || response.status !== 200) {
+            throw new Error("Google search returned HTTP " + (response?.status || "?"));
+        }
+
+        const doc = await parseHtml(response.body);
+        const results = [];
+        const seen = new Set();
+        doc.querySelectorAll("a[href]").forEach(link => {
+            let href = link.getAttribute("href") || "";
+            const wrapped = href.match(/[?&](?:q|url)=([^&]+)/);
+            if (wrapped) {
+                try {
+                    href = decodeURIComponent(wrapped[1].replace(/\+/g, "%20"));
+                } catch (_) {
+                    return;
+                }
             }
 
-            const doc = await parseHtml(response.body);
-            const results = [];
-            const seen = new Set();
-            doc.querySelectorAll("a[href]").forEach(link => {
-                let href = link.getAttribute("href") || "";
-                const wrapped = href.match(/[?&](?:q|url)=([^&]+)/);
-                if (wrapped) {
-                    try {
-                        href = decodeURIComponent(wrapped[1].replace(/\+/g, "%20"));
-                    } catch (e) {
-                        return;
-                    }
-                }
+            const url = getSiteVideoUrl(href);
+            const title = link.querySelector("h3")?.textContent?.trim()
+                || link.textContent?.trim();
+            if (!url || !title || seen.has(url)) return;
+            seen.add(url);
+            results.push({ url, title });
+        });
 
-                const url = getSiteVideoUrl(href);
-                const title = link.querySelector("h3")?.textContent?.trim()
-                    || link.textContent?.trim();
-                if (!url || !title || seen.has(url)) return;
-                seen.add(url);
-                results.push({ url, title });
+        const items = await Promise.all(results.slice(0, 10).map(result =>
+            makeSearchItemFromPage(result.url, result.title)
+        ));
+        return items.filter(Boolean);
+    }
+
+    function normalizeSearchText(text) {
+        return String(text || "").toLowerCase().replace(/[\s-]+/g, " ").trim();
+    }
+
+    async function searchRecentVideos(query) {
+        const paths = ["/video/", "/best/"];
+        const urls = paths.flatMap(path =>
+            Array.from({ length: SEARCH_PAGES }, (_, index) => makePageUrl(path, index + 1))
+        );
+        const responses = await Promise.allSettled(urls.map(async url => {
+            const response = await http_get(url, HEADERS);
+            if (!response || response.status !== 200) {
+                throw new Error("Unable to load recent videos");
+            }
+            return await parseHtml(response.body);
+        }));
+        const docs = responses.filter(result => result.status === "fulfilled").map(result => result.value);
+        if (!docs.length) throw new Error("MemoJav recent video pages could not be searched");
+
+        const needle = normalizeSearchText(query);
+        const items = new Map();
+        docs.forEach(doc => {
+            doc.querySelectorAll("a.video-item").forEach(card => {
+                const searchable = normalizeSearchText(card.textContent);
+                if (!searchable.includes(needle)) return;
+                const item = parseItem(card);
+                if (item && !items.has(item.url)) items.set(item.url, item);
             });
+        });
+        return Array.from(items.values()).slice(0, 40);
+    }
 
-            const items = await Promise.all(results.slice(0, 10).map(async result => {
-                const page = await http_get(result.url, HEADERS);
-                if (!page || page.status !== 200) return null;
-                const detail = await parseHtml(page.body);
-                const title = detail.querySelector("h1")?.textContent?.trim() || result.title;
-                const poster = fixUrl(getMeta(detail, "meta[property='og:image']"));
-                return makeItem(title, result.url, poster);
-            }));
-            cb({ success: true, data: items.filter(Boolean) });
+    async function search(query, cb) {
+        try {
+            const cleanQuery = String(query || "").trim();
+            if (!cleanQuery) return cb({ success: true, data: [] });
+
+            const codeMatch = cleanQuery.match(/^([a-z]+)[\s-]*(\d+[a-z]?)$/i);
+            if (codeMatch) {
+                const code = `${codeMatch[1]}-${codeMatch[2]}`.toUpperCase();
+                const directItem = await makeSearchItemFromPage(`${BASE_URL}/video/${code}`, code);
+                if (directItem) return cb({ success: true, data: [directItem] });
+            }
+
+            let googleError;
+            try {
+                const googleItems = await searchGoogle(cleanQuery);
+                if (googleItems.length) return cb({ success: true, data: googleItems });
+            } catch (e) {
+                googleError = String(e?.message || e);
+            }
+
+            const recentItems = await searchRecentVideos(cleanQuery);
+            if (recentItems.length || !googleError) {
+                return cb({ success: true, data: recentItems });
+            }
+            throw new Error(`Google search failed (${googleError}) and MemoJav had no recent matches`);
         } catch (e) {
-            cb({ success: false, errorCode: "SEARCH_ERROR", message: e.message });
+            cb({ success: false, errorCode: "SEARCH_ERROR", message: String(e?.message || e) });
         }
     }
 
