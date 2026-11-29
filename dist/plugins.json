@@ -303,9 +303,37 @@
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.ngochoanggod.longvideos.sky"
   },
   {
+    "packageName": "dev.claudea.memojav",
+    "name": "MemoJav",
+    "version": 1,
+    "baseUrl": "https://memojav.org",
+    "domains": [
+      {
+        "name": "memojav.org",
+        "url": "https://memojav.org"
+      },
+      {
+        "name": "memojav.com",
+        "url": "https://memojav.com"
+      }
+    ],
+    "description": "MemoJav Japanese adult videos (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "en"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.memojav.sky"
+  },
+  {
     "packageName": "dev.lord.missav",
     "name": "MissAV",
-    "version": 7,
+    "version": 8,
     "baseUrl": "https://missav.ws",
     "domains": [
       {
@@ -315,11 +343,16 @@
       {
         "name": "missav.ws",
         "url": "https://missav.ws"
+      },
+      {
+        "name": "missav123.com",
+        "url": "https://missav123.com"
       }
     ],
-    "description": "Japanese adult video with subtitles",
+    "description": "Japanese adult video with subtitles (fix 2026-11-29)",
     "authors": [
-      "Codex"
+      "Codex",
+      "Claude-A"
     ],
     "languages": [
       "ja",
