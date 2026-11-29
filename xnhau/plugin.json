@@ -8,11 +8,12 @@
     { "name": "xnhau.meme", "url": "https://xnhau.meme" },
     { "name": "xnhau.moda", "url": "https://xnhau.moda" },
     { "name": "xnhau.com", "url": "https://xnhau.com" },
+    { "name": "xnhau.com", "url": "https://xnhau.ski" },
     { "name": "xnhau.la", "url": "https://xnhau.la" },
     { "name": "xnhau.bio", "url": "https://xnhau.bio" }
   ],
   "description": "Vietnamese adult video provider",
-  "authors": ["Codex"],
+  "authors": ["Codex+fa"],
   "languages": ["vi"],
   "categories": ["Movie"],
   "isAdult": true
