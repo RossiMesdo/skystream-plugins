@@ -1,0 +1,11 @@
+{
+  "packageName": "dev.claudea.bigporn",
+  "name": "BigPorn",
+  "version": 1,
+  "baseUrl": "https://bigporn.com",
+  "description": "BigPorn Vietnamese video provider (fix 2026-11-29)",
+  "authors": ["Claude-A"],
+  "languages": ["vi"],
+  "categories": ["Movie"],
+  "isAdult": true
+}

@@ -1,0 +1,11 @@
+{
+  "packageName": "dev.claudea.hotsexvietnam",
+  "name": "HotSexVietnam",
+  "version": 1,
+  "baseUrl": "https://hotsexvietnam.com",
+  "description": "HotSexVietnam video provider (fix 2026-11-29)",
+  "authors": ["Claude-A"],
+  "languages": ["vi"],
+  "categories": ["Movie"],
+  "isAdult": true
+}

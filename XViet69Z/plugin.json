@@ -1,0 +1,11 @@
+{
+  "packageName": "dev.claudea.xviet69z",
+  "name": "XViet69Z",
+  "version": 1,
+  "baseUrl": "https://x.viet69z.sex",
+  "description": "XViet69Z video provider (fix 2026-11-29)",
+  "authors": ["Claude-A"],
+  "languages": ["vi"],
+  "categories": ["Movie"],
+  "isAdult": true
+}

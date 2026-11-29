@@ -1,0 +1,11 @@
+{
+  "packageName": "dev.claudea.hqpornsearch",
+  "name": "HQ Porn Search",
+  "version": 1,
+  "baseUrl": "https://hqpornsearch.com",
+  "description": "HQ Porn Search Vietnamese video provider (fix 2026-11-29)",
+  "authors": ["Claude-A"],
+  "languages": ["vi"],
+  "categories": ["Movie"],
+  "isAdult": true
+}
