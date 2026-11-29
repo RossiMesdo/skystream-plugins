@@ -9,3 +9,6 @@
 - MemoJav lấy HLS qua `/hls/get_video_info.php`; tham số `sig`/`sts` đổi theo thời gian và phản hồi JSON có tiền tố `for (;;);`, nên tạo chữ ký mới mỗi lượt phát.
 - RapeLust l?u MP4 tr?c ti?p trong JSON thu?c t?nh `data-item` c?a player Flowplayer; ngu?n m?u tr? `video/mp4` v? ph?t ???c v?i URL g?c.
 - JavOpen gi?u iframe `embedorigin.cc` trong `textarea#raw-payload` d?ng Base64; x?c minh Turnstile tr??c khi g?i extractor c?a SkyStream.
+
+- KanAV lấy danh sách qua `/api/next?page=1&category=...`; domain hoạt động là `kanav.so` (`kanav.ad` trả 404).
+- JavOpen xác minh Turnstile rồi thử mọi server trong `.pagination.post-tape`; `embedorigin.cc` hiện trả 401, còn VIDS.ST có URL MP4 trực tiếp.

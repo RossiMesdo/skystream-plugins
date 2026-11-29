@@ -40,15 +40,27 @@
 
     async function getHome(cb) {
         try {
-            const res = await http_get(BASE_URL, HEADERS);
-            if (!res?.body) return cb({ success: false, errorCode: "SITE_OFFLINE" });
-
-            const doc = await parseHtml(res.body);
             const data = {};
-            doc.querySelectorAll(".card-list[data-attr]").forEach(section => {
-                const name = section.getAttribute("data-attr")?.trim();
-                if (!name) return;
-                const items = parseItems(section);
+            const categories = [
+                "近期热门",
+                "國產",
+                "无码",
+                "最近更新",
+                "國產自拍",
+                "巨乳",
+                "fc2",
+                "中出し",
+                "熟女"
+            ];
+            const sections = await Promise.all(categories.map(async name => {
+                const url = `${BASE_URL}/api/next?page=1&category=${encodeURIComponent(name)}`;
+                const res = await http_get(url, HEADERS);
+                if (!res?.body || res.status !== 200) {
+                    throw new Error(`KanAV category "${name}" returned HTTP ${res?.status || "?"}`);
+                }
+                return [name, parseItems(await parseHtml(res.body))];
+            }));
+            sections.forEach(([name, items]) => {
                 if (items.length) data[name] = items;
             });
             if (!Object.keys(data).length) {

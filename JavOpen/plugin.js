@@ -151,26 +151,88 @@
                 throw new Error("Unable to load the verified video page");
             }
             const doc = await parseHtml(response.body);
-            const payload = doc.querySelector("#raw-payload")?.textContent?.trim();
-            if (!payload) throw new Error("The verified page did not contain an embed");
-            const iframe = atob(payload).match(/<iframe\b[^>]*\bsrc=["']([^"']+)["']/i);
-            const embedUrl = iframe?.[1];
-            if (!embedUrl || !/^https:\/\/embedorigin\.cc\/e\/[a-z0-9]+(?:[/?#]|$)/i.test(embedUrl)) {
-                throw new Error("No supported video embed was found");
+            const tapeUrls = new Set([url]);
+            doc.querySelectorAll(".pagination.post-tape a[href]").forEach(link => {
+                tapeUrls.add(new URL(link.getAttribute("href"), url).href);
+            });
+
+            const failures = [];
+            const resolved = await Promise.all(Array.from(tapeUrls).map(async tapeUrl => {
+                try {
+                    const tapeResponse = tapeUrl === url
+                        ? response
+                        : await http_get(tapeUrl, { ...HEADERS, "Referer": url });
+                    if (!tapeResponse || tapeResponse.status !== 200) {
+                        throw new Error(`HTTP ${tapeResponse?.status || "?"}`);
+                    }
+
+                    const tapeDoc = await parseHtml(tapeResponse.body);
+                    const payload = tapeDoc.querySelector("#raw-payload")?.textContent?.trim();
+                    if (!payload) throw new Error("missing embed");
+                    const iframe = atob(payload).match(/<iframe\b[^>]*\bsrc=["']([^"']+)["']/i);
+                    if (!iframe?.[1]) throw new Error("missing iframe");
+                    const embedUrl = new URL(iframe[1], tapeUrl).href;
+                    const host = new URL(embedUrl).hostname.toLowerCase();
+
+                    if (host === "vids.st" || host.endsWith(".vids.st")) {
+                        const embedResponse = await http_get(embedUrl, { ...HEADERS, "Referer": tapeUrl });
+                        if (!embedResponse || embedResponse.status !== 200) {
+                            throw new Error(`VIDS.ST HTTP ${embedResponse?.status || "?"}`);
+                        }
+                        const match = embedResponse.body.match(/\bconst\s+url\s*=\s*["']([^"']+\.mp4[^"']*)["']/i);
+                        if (!match) throw new Error("VIDS.ST MP4 URL not found");
+                        let videoUrl;
+                        try {
+                            videoUrl = JSON.parse(`"${match[1]}"`);
+                        } catch (_) {
+                            videoUrl = match[1].replace(/\\\//g, "/");
+                        }
+                        if (!/^https:\/\/(?:www\.)?vids\.st\/storage\//i.test(videoUrl)) {
+                            throw new Error("VIDS.ST returned an unexpected media URL");
+                        }
+                        return [new StreamResult({
+                            url: videoUrl,
+                            source: "JavOpen - VIDS.ST",
+                            quality: "Auto",
+                            headers: {
+                                "Referer": embedUrl,
+                                "User-Agent": HEADERS["User-Agent"]
+                            }
+                        })];
+                    }
+
+                    if (typeof loadExtractor !== "function") {
+                        throw new Error("SkyStream's video extractor is unavailable");
+                    }
+                    const extracted = await loadExtractor(embedUrl);
+                    const streams = Array.isArray(extracted) ? extracted.filter(stream => stream?.url).map(stream =>
+                        new StreamResult({
+                            url: stream.url,
+                            source: `JavOpen - ${host}`,
+                            quality: stream.quality || "Auto",
+                            headers: {
+                                ...(stream.headers || {}),
+                                "Referer": embedUrl,
+                                "User-Agent": HEADERS["User-Agent"]
+                            }
+                        })
+                    ) : [];
+                    if (!streams.length) throw new Error("extractor returned no playable streams");
+                    return streams;
+                } catch (e) {
+                    failures.push(`${tapeUrl}: ${String(e?.message || e)}`);
+                    return [];
+                }
+            }));
+
+            const uniqueStreams = new Map();
+            resolved.flat().forEach(stream => {
+                if (stream?.url && !uniqueStreams.has(stream.url)) uniqueStreams.set(stream.url, stream);
+            });
+            const streams = Array.from(uniqueStreams.values());
+            if (!streams.length) {
+                throw new Error(`No playable source found. ${failures.slice(0, 4).join("; ")}`);
             }
-            if (typeof loadExtractor !== "function") {
-                throw new Error("SkyStream's video extractor is unavailable");
-            }
-            const extracted = await loadExtractor(embedUrl);
-            const streams = Array.isArray(extracted) ? extracted.filter(stream => stream?.url).map(stream =>
-                new StreamResult({
-                    url: stream.url,
-                    source: "JavOpen",
-                    quality: stream.quality,
-                    headers: { ...(stream.headers || {}), "Referer": embedUrl }
-                })
-            ) : [];
-            if (!streams.length) throw new Error("The embedded player returned no playable streams");
             cb({ success: true, data: streams });
         } catch (e) {
             cb({ success: false, errorCode: "STREAM_ERROR", message: e.message });

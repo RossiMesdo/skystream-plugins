@@ -1,8 +1,8 @@
 {
   "packageName": "dev.claudea.kanav",
   "name": "KanAV",
-  "version": 1,
-  "baseUrl": "https://kanav.ad",
+  "version": 2,
+  "baseUrl": "https://kanav.so",
   "description": "KanAV Japanese and Chinese AV catalog (fix 2026-11-29)",
   "authors": ["Claude-A"],
   "languages": ["zh", "ja"],
