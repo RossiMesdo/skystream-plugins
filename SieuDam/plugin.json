@@ -1,0 +1,11 @@
+{
+  "packageName": "dev.claudea.sieudam",
+  "name": "SieuDam",
+  "version": 1,
+  "baseUrl": "https://sieudam.asia",
+  "description": "SieuDam video provider (fix 2026-11-29)",
+  "authors": ["Claude-A"],
+  "languages": ["vi"],
+  "categories": ["Movie"],
+  "isAdult": true
+}

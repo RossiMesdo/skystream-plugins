@@ -1,0 +1,11 @@
+{
+  "packageName": "dev.claudea.phevkl",
+  "name": "PheVKL",
+  "version": 1,
+  "baseUrl": "https://phevkl.loan",
+  "description": "PheVKL video provider (fix 2026-11-29)",
+  "authors": ["Claude-A"],
+  "languages": ["vi"],
+  "categories": ["Movie"],
+  "isAdult": true
+}

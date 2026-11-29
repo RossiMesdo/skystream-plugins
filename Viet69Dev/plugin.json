@@ -1,0 +1,11 @@
+{
+  "packageName": "dev.claudea.viet69dev",
+  "name": "Viet69Dev",
+  "version": 1,
+  "baseUrl": "https://viet69dev.net",
+  "description": "Viet69Dev video provider (fix 2026-11-29)",
+  "authors": ["Claude-A"],
+  "languages": ["vi"],
+  "categories": ["Movie"],
+  "isAdult": true
+}

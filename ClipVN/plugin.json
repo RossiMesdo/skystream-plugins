@@ -1,0 +1,11 @@
+{
+  "packageName": "dev.claudea.clipvn",
+  "name": "ClipVN",
+  "version": 1,
+  "baseUrl": "https://clipvn.site",
+  "description": "ClipVN video provider (fix 2026-11-29)",
+  "authors": ["Claude-A"],
+  "languages": ["vi"],
+  "categories": ["Movie"],
+  "isAdult": true
+}

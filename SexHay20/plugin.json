@@ -1,0 +1,11 @@
+{
+  "packageName": "dev.claudea.sexhay20",
+  "name": "SexHay20",
+  "version": 1,
+  "baseUrl": "https://sexhay20.com",
+  "description": "SexHay20 video provider (fix 2026-11-29)",
+  "authors": ["Claude-A"],
+  "languages": ["vi"],
+  "categories": ["Movie"],
+  "isAdult": true
+}
