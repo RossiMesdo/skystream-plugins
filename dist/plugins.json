@@ -74,6 +74,24 @@
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.lord.adulttvchannels.sky"
   },
   {
+    "packageName": "dev.claudea.bigporn",
+    "name": "BigPorn",
+    "version": 1,
+    "baseUrl": "https://bigporn.com",
+    "description": "BigPorn Vietnamese video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.bigporn.sky"
+  },
+  {
     "packageName": "dev.claudea.clipvn",
     "name": "ClipVN",
     "version": 1,
@@ -146,6 +164,24 @@
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.ngochoanggod.freepornvideos.sky"
   },
   {
+    "packageName": "dev.claudea.hqpornsearch",
+    "name": "HQ Porn Search",
+    "version": 1,
+    "baseUrl": "https://hqpornsearch.com",
+    "description": "HQ Porn Search Vietnamese video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.hqpornsearch.sky"
+  },
+  {
     "packageName": "dev.lord.heovl",
     "name": "HeoVL",
     "version": 2,
@@ -198,6 +234,24 @@
     ],
     "isAdult": true,
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.lord.hotleak.sky"
+  },
+  {
+    "packageName": "dev.claudea.hotsexvietnam",
+    "name": "HotSexVietnam",
+    "version": 1,
+    "baseUrl": "https://hotsexvietnam.com",
+    "description": "HotSexVietnam video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.hotsexvietnam.sky"
   },
   {
     "packageName": "dev.lord.internetchicks",
@@ -376,6 +430,24 @@
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.ngochoanggod.longvideos.sky"
   },
   {
+    "packageName": "dev.claudea.mesex",
+    "name": "MeSex",
+    "version": 1,
+    "baseUrl": "https://mesex.tv",
+    "description": "MeSex video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.mesex.sky"
+  },
+  {
     "packageName": "dev.claudea.memojav",
     "name": "MemoJav",
     "version": 3,
@@ -508,6 +580,24 @@
     ],
     "isAdult": true,
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.lord.pornhub.sky"
+  },
+  {
+    "packageName": "dev.claudea.pornone",
+    "name": "PornOne",
+    "version": 1,
+    "baseUrl": "https://pornone.com",
+    "description": "PornOne video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.pornone.sky"
   },
   {
     "packageName": "dev.ngochoanggod.pornmz",
@@ -679,6 +769,24 @@
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.sexvietnew.sky"
   },
   {
+    "packageName": "dev.claudea.sexviettuyenchon",
+    "name": "SexVietTuyenChon",
+    "version": 1,
+    "baseUrl": "https://sexviettuyenchon.com",
+    "description": "SexVietTuyenChon video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.sexviettuyenchon.sky"
+  },
+  {
     "packageName": "dev.claudea.sieudam",
     "name": "SieuDam",
     "version": 1,
@@ -761,6 +869,24 @@
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.lord.uncut99.sky"
   },
   {
+    "packageName": "dev.claudea.vipwank",
+    "name": "VIPWank",
+    "version": 1,
+    "baseUrl": "https://vipwank.com",
+    "description": "VIPWank Vietnamese video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.vipwank.sky"
+  },
+  {
     "packageName": "dev.codex.viet69",
     "name": "Viet69",
     "version": 4,
@@ -802,6 +928,24 @@
     ],
     "isAdult": true,
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.viet69dev.sky"
+  },
+  {
+    "packageName": "dev.claudea.vietnamporn",
+    "name": "Vietnamporn",
+    "version": 1,
+    "baseUrl": "https://vietnamporn.net",
+    "description": "Vietnamporn video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.vietnamporn.sky"
   },
   {
     "packageName": "dev.claudea.vnshow",
@@ -904,6 +1048,42 @@
     ],
     "isAdult": true,
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.xviet.sky"
+  },
+  {
+    "packageName": "dev.claudea.xviet69z",
+    "name": "XViet69Z",
+    "version": 1,
+    "baseUrl": "https://x.viet69z.sex",
+    "description": "XViet69Z video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.xviet69z.sky"
+  },
+  {
+    "packageName": "dev.claudea.xvietnamese",
+    "name": "XVietnamese",
+    "version": 1,
+    "baseUrl": "https://xvietnamese.com",
+    "description": "XVietnamese video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.xvietnamese.sky"
   },
   {
     "packageName": "dev.lord.xxxparodyhd",
