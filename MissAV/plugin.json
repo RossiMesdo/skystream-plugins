@@ -1,14 +1,15 @@
 {
   "packageName": "dev.lord.missav",
   "name": "MissAV",
-  "version": 7,
+  "version": 8,
   "baseUrl": "https://missav.ws",
   "domains": [
     { "name": "missav.live", "url": "https://missav.live" },
-    { "name": "missav.ws", "url": "https://missav.ws" }
+    { "name": "missav.ws", "url": "https://missav.ws" },
+    { "name": "missav123.com", "url": "https://missav123.com" }
   ],
-  "description": "Japanese adult video with subtitles",
-  "authors": ["Codex"],
+  "description": "Japanese adult video with subtitles (fix 2026-11-29)",
+  "authors": ["Codex", "Claude-A"],
   "languages": ["ja", "en"],
   "categories": ["Movie"],
   "isAdult": true
