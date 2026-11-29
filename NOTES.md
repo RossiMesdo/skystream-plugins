@@ -12,3 +12,5 @@
 
 - KanAV lấy danh sách qua `/api/next?page=1&category=...`; domain hoạt động là `kanav.so` (`kanav.ad` trả 404).
 - JavOpen xác minh Turnstile rồi thử mọi server trong `.pagination.post-tape`; `embedorigin.cc` hiện trả 401, còn VIDS.ST có URL MP4 trực tiếp.
+
+- JavDB là trang dữ liệu; trang phim có magnet links dùng được làm nguồn torrent, nhưng trang xem trực tuyến chuyển hướng tới đăng nhập.
