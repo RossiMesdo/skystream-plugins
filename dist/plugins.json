@@ -796,6 +796,10 @@
         "url": "https://xnhau.com"
       },
       {
+        "name": "xnhau.com",
+        "url": "https://xnhau.ski"
+      },
+      {
         "name": "xnhau.la",
         "url": "https://xnhau.la"
       },
@@ -806,7 +810,7 @@
     ],
     "description": "Vietnamese adult video provider",
     "authors": [
-      "Codex"
+      "Codex+fa"
     ],
     "languages": [
       "vi"
