@@ -14,3 +14,4 @@
 - JavOpen xác minh Turnstile rồi thử mọi server trong `.pagination.post-tape`; `embedorigin.cc` hiện trả 401, còn VIDS.ST có URL MP4 trực tiếp.
 
 - JavDB là trang dữ liệu; trang phim có magnet links dùng được làm nguồn torrent, nhưng trang xem trực tuyến chuyển hướng tới đăng nhập.
+- SE.video t?m ki?m qua `/find/?q=`; link MP4 c? token ??ng n?m trong `flashvars.video_url` v? `video_alt_url`, n?n t?i l?i trang xem khi ph?n gi?i stream.
