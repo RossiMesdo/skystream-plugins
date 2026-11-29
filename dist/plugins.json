@@ -342,7 +342,7 @@
   {
     "packageName": "dev.claudea.memojav",
     "name": "MemoJav",
-    "version": 2,
+    "version": 3,
     "baseUrl": "https://memojav.org",
     "domains": [
       {
