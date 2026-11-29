@@ -529,6 +529,30 @@
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.lord.rusporn.sky"
   },
   {
+    "packageName": "dev.claudea.sevideo",
+    "name": "SE.video",
+    "version": 1,
+    "baseUrl": "https://se.video",
+    "domains": [
+      {
+        "name": "se.video",
+        "url": "https://se.video"
+      }
+    ],
+    "description": "SE.video adult videos (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "en"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.sevideo.sky"
+  },
+  {
     "packageName": "dev.lord.thotdeep",
     "name": "ThotDeep",
     "version": 1,
