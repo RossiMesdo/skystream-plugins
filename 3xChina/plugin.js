@@ -226,7 +226,7 @@
                         season: 1,
                         episode: 1,
                         posterUrl: posterUrl || undefined
-                    }))
+                    })]
                 })
             });
         } catch (e) {
@@ -277,7 +277,7 @@
                         "Referer": playerUrl,
                         "User-Agent": HEADERS["User-Agent"]
                     }
-                })]
+                }))
             });
         } catch (e) {
             cb({ success: false, errorCode: "STREAM_ERROR", message: String(e?.message || e) });
