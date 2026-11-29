@@ -7,6 +7,9 @@
     };
     const MAX_HOME_PAGES = 5;
     const SEARCH_PAGES = 5;
+    let videoSitemapCache = null;
+    let videoSitemapCacheAt = 0;
+    let videoSitemapPromise = null;
 
     const CATEGORIES = [
         { name: "Hot Videos", path: "/", maxPages: 1 },
@@ -106,6 +109,97 @@
         return relative ? BASE_URL + relative[0] : "";
     }
 
+    function decodeXmlText(value) {
+        return String(value || "")
+            .replace(/&quot;/g, "\"")
+            .replace(/&apos;/g, "'")
+            .replace(/&lt;/g, "<")
+            .replace(/&gt;/g, ">")
+            .replace(/&#(\d+);/g, (_, code) => {
+                const point = Number(code);
+                return point <= 0x10ffff ? String.fromCodePoint(point) : "";
+            })
+            .replace(/&#x([0-9a-f]+);/gi, (_, code) => {
+                const point = Number.parseInt(code, 16);
+                return point <= 0x10ffff ? String.fromCodePoint(point) : "";
+            })
+            .replace(/&amp;/g, "&");
+    }
+
+    async function getVideoSitemap() {
+        if (videoSitemapCache && Date.now() - videoSitemapCacheAt < 15 * 60 * 1000) {
+            return videoSitemapCache;
+        }
+        if (!videoSitemapPromise) {
+            videoSitemapPromise = (async () => {
+                const response = await http_get(`${BASE_URL}/render_video_sitemap.xml`, {
+                    ...HEADERS,
+                    "Accept": "application/xml,text/xml;q=0.9,*/*;q=0.8"
+                });
+                if (!response || response.status !== 200 || !response.body) {
+                    throw new Error("Unable to load MemoJav video sitemap");
+                }
+
+                const videos = [];
+                const entryPattern = /<url\b[^>]*>([\s\S]*?)<\/url>/gi;
+                let entry;
+                while ((entry = entryPattern.exec(response.body)) !== null) {
+                    const loc = entry[1].match(/<loc\b[^>]*>([\s\S]*?)<\/loc>/i)?.[1];
+                    const titleText = entry[1].match(/<video:title\b[^>]*>([\s\S]*?)<\/video:title>/i)?.[1];
+                    const posterText = entry[1].match(/<video:thumbnail_loc\b[^>]*>([\s\S]*?)<\/video:thumbnail_loc>/i)?.[1];
+                    if (!loc || !titleText || !posterText) continue;
+
+                    const url = getSiteVideoUrl(decodeXmlText(loc).trim());
+                    const title = decodeXmlText(titleText).trim();
+                    const posterUrl = fixUrl(decodeXmlText(posterText).trim());
+                    if (!url || !title || !posterUrl) continue;
+
+                    const descriptionText = entry[1].match(/<video:description\b[^>]*>([\s\S]*?)<\/video:description>/i)?.[1];
+                    videos.push({
+                        url,
+                        title,
+                        posterUrl,
+                        normalizedTitle: normalizeSearchText(title),
+                        searchText: normalizeSearchText(`${title} ${decodeXmlText(descriptionText || "")}`)
+                    });
+                }
+                if (!videos.length) throw new Error("MemoJav video sitemap contained no videos");
+                return videos;
+            })();
+        }
+
+        try {
+            videoSitemapCache = await videoSitemapPromise;
+            videoSitemapCacheAt = Date.now();
+            return videoSitemapCache;
+        } finally {
+            videoSitemapPromise = null;
+        }
+    }
+
+    async function searchVideoSitemap(query) {
+        const needle = normalizeSearchText(query);
+        const terms = needle.split(/\s+/).filter(Boolean);
+        if (!terms.length) return [];
+
+        const videos = await getVideoSitemap();
+        const matches = [];
+        videos.forEach((video, index) => {
+            if (!terms.every(term => video.searchText.includes(term))) return;
+            const titleMatches = terms.every(term => video.normalizedTitle.includes(term));
+            const score = video.normalizedTitle === needle
+                ? 0
+                : video.normalizedTitle.includes(needle)
+                    ? 1
+                    : titleMatches ? 2 : 3;
+            matches.push({ video, index, score });
+        });
+        matches.sort((a, b) => a.score - b.score || a.index - b.index);
+        return matches.slice(0, 40).map(({ video }) =>
+            makeItem(video.title, video.url, video.posterUrl)
+        ).filter(Boolean);
+    }
+
     async function makeSearchItemFromPage(url, fallbackTitle) {
         const page = await http_get(url, HEADERS);
         if (!page || page.status !== 200) return null;
@@ -195,11 +289,24 @@
             const cleanQuery = String(query || "").trim();
             if (!cleanQuery) return cb({ success: true, data: [] });
 
+            let directError;
             const codeMatch = cleanQuery.match(/^([a-z]+)[\s-]*(\d+[a-z]?)$/i);
             if (codeMatch) {
                 const code = `${codeMatch[1]}-${codeMatch[2]}`.toUpperCase();
-                const directItem = await makeSearchItemFromPage(`${BASE_URL}/video/${code}`, code);
-                if (directItem) return cb({ success: true, data: [directItem] });
+                try {
+                    const directItem = await makeSearchItemFromPage(`${BASE_URL}/video/${code}`, code);
+                    if (directItem) return cb({ success: true, data: [directItem] });
+                } catch (e) {
+                    directError = String(e?.message || e);
+                }
+            }
+
+            let sitemapError;
+            try {
+                const sitemapItems = await searchVideoSitemap(cleanQuery);
+                if (sitemapItems.length) return cb({ success: true, data: sitemapItems });
+            } catch (e) {
+                sitemapError = String(e?.message || e);
             }
 
             let googleError;
@@ -210,11 +317,18 @@
                 googleError = String(e?.message || e);
             }
 
-            const recentItems = await searchRecentVideos(cleanQuery);
-            if (recentItems.length || !googleError) {
+            let recentItems = [];
+            let recentError;
+            try {
+                recentItems = await searchRecentVideos(cleanQuery);
+            } catch (e) {
+                recentError = String(e?.message || e);
+            }
+            if (recentItems.length || (!sitemapError && !googleError && !recentError)) {
                 return cb({ success: true, data: recentItems });
             }
-            throw new Error(`Google search failed (${googleError}) and MemoJav had no recent matches`);
+            const errors = [directError, sitemapError, googleError, recentError].filter(Boolean);
+            throw new Error(`MemoJav search failed: ${errors.join("; ")}`);
         } catch (e) {
             cb({ success: false, errorCode: "SEARCH_ERROR", message: String(e?.message || e) });
         }
