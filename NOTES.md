@@ -16,4 +16,4 @@
 - JavDB là trang dữ liệu; trang phim có magnet links dùng được làm nguồn torrent, nhưng trang xem trực tuyến chuyển hướng tới đăng nhập.
 - SE.video t?m ki?m qua `/find/?q=`; link MP4 c? token ??ng n?m trong `flashvars.video_url` v? `video_alt_url`, n?n t?i l?i trang xem khi ph?n gi?i stream.
 - MemoJav t?m ki?m to?n kho qua `render_video_sitemap.xml` (g?m URL, ti?u ??, m? t? v? thumbnail), thay v? ch? qu?t v?i trang m?i nh?t; cache ch? m?c trong 15 ph?t v? sitemap l?n.
-- The ten adult-site plugins filter age-related indicators from listings, search, details, and stream resolution; the filter can only evaluate visible metadata and cannot independently verify performers ages.
+- Bộ lọc plugin người lớn được thu hẹp: bỏ chặn các từ chung như school/student/young girl/boy, barely legal và mã 2k8; vẫn chặn cụm tuổi dưới 18 và nhãn tuổi học đường rõ ràng. Bộ lọc chỉ đọc metadata, không xác minh được tuổi diễn viên.
