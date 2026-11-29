@@ -1,0 +1,11 @@
+{
+  "packageName": "dev.claudea.rapelust",
+  "name": "RapeLust",
+  "version": 1,
+  "baseUrl": "https://rapelust.com",
+  "description": "RapeLust adult video provider (fix 2026-11-29)",
+  "authors": ["Claude-A"],
+  "languages": ["en"],
+  "categories": ["Movie"],
+  "isAdult": true
+}

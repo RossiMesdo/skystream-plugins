@@ -7,3 +7,5 @@
 - Player 3xChina có thể trả HLS4 với segment ảnh; ưu tiên các nguồn dự phòng HLS3/HLS2 mà player gốc tự chuyển sang khi HLS4 lỗi.
 - VnShow chạy PeerTube tại `s1.vnchich.vip`; dùng `/api/v1` cho danh sách, tìm kiếm và chi tiết. Bỏ qua file có nhãn `Audio only`; `vnchichv2.top` hiện trả trang Cloudron 404.
 - MemoJav lấy HLS qua `/hls/get_video_info.php`; tham số `sig`/`sts` đổi theo thời gian và phản hồi JSON có tiền tố `for (;;);`, nên tạo chữ ký mới mỗi lượt phát.
+- RapeLust l?u MP4 tr?c ti?p trong JSON thu?c t?nh `data-item` c?a player Flowplayer; ngu?n m?u tr? `video/mp4` v? ph?t ???c v?i URL g?c.
+- JavOpen gi?u iframe `embedorigin.cc` trong `textarea#raw-payload` d?ng Base64; x?c minh Turnstile tr??c khi g?i extractor c?a SkyStream.
