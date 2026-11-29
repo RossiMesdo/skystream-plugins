@@ -74,6 +74,24 @@
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.lord.adulttvchannels.sky"
   },
   {
+    "packageName": "dev.claudea.clipvn",
+    "name": "ClipVN",
+    "version": 1,
+    "baseUrl": "https://clipvn.site",
+    "description": "ClipVN video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.clipvn.sky"
+  },
+  {
     "packageName": "dev.lord.cosxplay",
     "name": "CosXPlay",
     "version": 1,
@@ -322,6 +340,24 @@
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.lord.koreanpornmovie.sky"
   },
   {
+    "packageName": "dev.claudea.lon69",
+    "name": "Lon69",
+    "version": 1,
+    "baseUrl": "https://lon69.biz",
+    "description": "Lon69 video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.lon69.sky"
+  },
+  {
     "packageName": "dev.ngochoanggod.longvideos",
     "name": "Longvideos",
     "version": 1,
@@ -400,6 +436,42 @@
     ],
     "isAdult": true,
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.lord.missav.sky"
+  },
+  {
+    "packageName": "dev.claudea.phe69",
+    "name": "Phe69",
+    "version": 1,
+    "baseUrl": "https://phe69.surf",
+    "description": "Phe69 video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.phe69.sky"
+  },
+  {
+    "packageName": "dev.claudea.phevkl",
+    "name": "PheVKL",
+    "version": 1,
+    "baseUrl": "https://phevkl.loan",
+    "description": "PheVKL video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.phevkl.sky"
   },
   {
     "packageName": "dev.lord.porn4fans",
@@ -553,6 +625,78 @@
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.sevideo.sky"
   },
   {
+    "packageName": "dev.claudea.sexhay20",
+    "name": "SexHay20",
+    "version": 1,
+    "baseUrl": "https://sexhay20.com",
+    "description": "SexHay20 video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.sexhay20.sky"
+  },
+  {
+    "packageName": "dev.claudea.sextoico",
+    "name": "SexToiCo",
+    "version": 1,
+    "baseUrl": "https://x.sextoico.blog",
+    "description": "SexToiCo video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.sextoico.sky"
+  },
+  {
+    "packageName": "dev.claudea.sexvietnew",
+    "name": "SexVietNew",
+    "version": 1,
+    "baseUrl": "https://sexvietnew.email",
+    "description": "SexVietNew video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.sexvietnew.sky"
+  },
+  {
+    "packageName": "dev.claudea.sieudam",
+    "name": "SieuDam",
+    "version": 1,
+    "baseUrl": "https://sieudam.asia",
+    "description": "SieuDam video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.sieudam.sky"
+  },
+  {
     "packageName": "dev.lord.thotdeep",
     "name": "ThotDeep",
     "version": 1,
@@ -642,6 +786,24 @@
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.codex.viet69.sky"
   },
   {
+    "packageName": "dev.claudea.viet69dev",
+    "name": "Viet69Dev",
+    "version": 1,
+    "baseUrl": "https://viet69dev.net",
+    "description": "Viet69Dev video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.viet69dev.sky"
+  },
+  {
     "packageName": "dev.claudea.vnshow",
     "name": "VnShow",
     "version": 1,
@@ -724,6 +886,24 @@
     ],
     "isAdult": true,
     "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.codex.xnxx.sky"
+  },
+  {
+    "packageName": "dev.claudea.xviet",
+    "name": "XViet",
+    "version": 1,
+    "baseUrl": "https://xviet.co",
+    "description": "XViet video provider (fix 2026-11-29)",
+    "authors": [
+      "Claude-A"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "categories": [
+      "Movie"
+    ],
+    "isAdult": true,
+    "url": "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/main/dist/dev.claudea.xviet.sky"
   },
   {
     "packageName": "dev.lord.xxxparodyhd",
