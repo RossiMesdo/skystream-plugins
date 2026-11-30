@@ -1,9 +1,9 @@
 {
   "packageName": "dev.claudea.xvietnamese",
   "name": "XVietnamese",
-  "version": 1,
+  "version": 2,
   "baseUrl": "https://xvietnamese.com",
-  "description": "XVietnamese video provider (fix 2026-11-29)",
+  "description": "XVietnamese video provider (fix 2026-11-30)",
   "authors": ["Claude-A"],
   "languages": ["vi"],
   "categories": ["Movie"],
