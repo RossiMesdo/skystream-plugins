@@ -27,6 +27,7 @@ jobs:
         run: |
           npm install -g skystream-cli
           skystream deploy -u https://cdn.jsdelivr.net/gh/${{ github.repository }}@main
+          node -e 'const fs = require("node:fs"); const repo = JSON.parse(fs.readFileSync("repo.json", "utf8")); repo.pluginLists = ["https://raw.githubusercontent.com/" + process.env.GITHUB_REPOSITORY + "/refs/heads/main/dist/plugins.json"]; fs.writeFileSync("repo.json", JSON.stringify(repo, null, 2) + "\n");'
 
       - name: Commit and Push changes
         run: |

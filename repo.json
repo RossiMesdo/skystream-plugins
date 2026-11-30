@@ -4,6 +4,6 @@
   "description": "SkyStream plugins repository",
   "manifestVersion": 1,
   "pluginLists": [
-    "https://cdn.jsdelivr.net/gh/RossiMesdo/skystream-plugins@main/dist/plugins.json"
+    "https://raw.githubusercontent.com/RossiMesdo/skystream-plugins/refs/heads/main/dist/plugins.json"
   ]
 }
