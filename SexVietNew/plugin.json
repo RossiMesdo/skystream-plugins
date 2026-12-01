@@ -1,9 +1,9 @@
 {
   "packageName": "dev.claudea.sexvietnew",
   "name": "SexVietNew",
-  "version": 1,
+  "version": 2,
   "baseUrl": "https://sexvietnew.email",
-  "description": "SexVietNew video provider (fix 2026-11-29)",
+  "description": "SexVietNew video provider (fix 2026-12-01)SexVietNew video provider (fix 2026-11-29)",
   "authors": ["Claude-A"],
   "languages": ["vi"],
   "categories": ["Movie"],

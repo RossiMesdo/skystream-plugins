@@ -350,8 +350,10 @@
                 return cb({ success: false, errorCode: "PARSE_ERROR", message: "Missing title or poster" });
             }
 
+            const recommendations = parseItems(doc).filter(item => item.url !== url).slice(0, 20);
             const item = makeItem(title, url, poster, {
                 description,
+                recommendations: recommendations.length ? recommendations : undefined,
                 episodes: [
                     new Episode({
                         name: "Full Video",

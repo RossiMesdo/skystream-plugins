@@ -1,10 +1,10 @@
 {
   "packageName": "dev.lord.123av",
   "name": "123AV",
-  "version": 2,
+  "version": 3,
   "baseUrl": "https://123av.com",
-  "description": "123AV Japanese video provider",
-  "authors": ["Codex"],
+  "description": "123AV Japanese video provider (fix 2026-12-01)",
+  "authors": ["Codex", "Claude-A"],
   "languages": ["en", "ja"],
   "categories": ["Movie"],
   "isAdult": true

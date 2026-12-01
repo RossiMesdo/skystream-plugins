@@ -136,6 +136,7 @@
             const date = getInfoValue(doc, "日期");
             const year = Number.parseInt(date.slice(0, 4), 10);
             const duration = Number.parseInt(getInfoValue(doc, "時長"), 10);
+            const recommendations = parseItems(doc).filter(item => item.url !== pageUrl).slice(0, 20);
             cb({
                 success: true,
                 data: new MultimediaItem({
@@ -148,6 +149,7 @@
                     duration: Number.isFinite(duration) ? duration : undefined,
                     isAdult: true,
                     contentRating: "18+",
+                    recommendations: recommendations.length ? recommendations : undefined,
                     episodes: [new Episode({
                         name: title,
                         url: pageUrl,

@@ -156,6 +156,9 @@
                 dubStatus: "none",
                 posterUrl: poster || undefined
             });
+            const recommendations = isChannel
+                ? []
+                : (await parseThumbBlocks(res.body)).filter(item => item.url !== url).slice(0, 20);
 
             cb({
                 success: true,
@@ -164,6 +167,7 @@
                     url,
                     posterUrl: poster,
                     type: "movie",
+                    recommendations: recommendations.length ? recommendations : undefined,
                     tags: tags.length ? tags : undefined,
                     episodes: [episode],
                     isAdult: true,

@@ -63,8 +63,10 @@
             if (!title) return cb({ success: false, errorCode: "PARSE_ERROR" });
             const poster = doc.querySelector("meta[property='og:image']")?.getAttribute("content") || "";
             const description = doc.querySelector("meta[property='og:description']")?.getAttribute("content") || "";
+            const recommendations = parseThreads(doc).filter(item => item.url !== url).slice(0, 20);
             cb({ success: true, data: new MultimediaItem({
                 title, url, posterUrl: fixUrl(poster), description, type: "movie", isAdult: true, contentRating: "18+",
+                recommendations: recommendations.length ? recommendations : undefined,
                 episodes: [new Episode({ name: title, url, season: 1, episode: 1, posterUrl: fixUrl(poster) || undefined })]
             }) });
         } catch (e) {

@@ -345,6 +345,24 @@
                 episode: ep.episode
             }));
 
+            const recommendations = [];
+            const recommendationPattern = reWithHost(/<a[^>]+href="(https?:\/\/yanhh3d\.ee\/[a-z-]+\/[^/"]+)"[^>]*>[\s\S]*?<img[^>]+src="([^"]+)"[^>]*>[\s\S]*?(?:<h[23][^>]*>([^<]+)<\/h[23]>|<p[^>]+class="[^"]*title[^"]*"[^>]*>([^<]+)<\/p>)/gi);
+            const seenRecommendations = new Set([url]);
+            let recommendationMatch;
+            while ((recommendationMatch = recommendationPattern.exec(html)) !== null) {
+                const recommendationUrl = recommendationMatch[1];
+                const recommendationTitle = (recommendationMatch[3] || recommendationMatch[4] || "").replace(/\n/g, "").trim();
+                if (!recommendationTitle || isNonShowPath(pathOf(recommendationUrl)) || seenRecommendations.has(recommendationUrl)) continue;
+                seenRecommendations.add(recommendationUrl);
+                recommendations.push(new MultimediaItem({
+                    title: recommendationTitle,
+                    url: recommendationUrl,
+                    posterUrl: recommendationMatch[2],
+                    type: "anime"
+                }));
+                if (recommendations.length >= 20) break;
+            }
+
             const item = new MultimediaItem({
                 title: title.replace(/\s*\|.*$/, "").replace(/Thuyết Minh.*$/i, "").trim(),
                 url,
@@ -353,6 +371,7 @@
                 description: desc,
                 status,
                 score,
+                recommendations: recommendations.length ? recommendations : undefined,
                 episodes,
                 headers: HEADERS
             });

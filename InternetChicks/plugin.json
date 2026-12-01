@@ -1,10 +1,10 @@
 {
   "packageName": "dev.lord.internetchicks",
   "name": "InternetChicks",
-  "version": 5,
+  "version": 6,
   "baseUrl": "https://internetchicks.com",
-  "description": "Browse and stream InternetChicks videos",
-  "authors": ["Codex"],
+  "description": "Browse and stream InternetChicks videos (fix 2026-12-01)",
+  "authors": ["Codex", "Claude-A"],
   "languages": ["en"],
   "categories": ["Movie"],
   "isAdult": true

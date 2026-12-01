@@ -22,3 +22,5 @@
 - SkyStream's repo manifest and plugin catalog use the raw `refs/heads/main` URLs; generated `.sky` bundle URLs use jsDelivr because the older raw paths and raw `.sky` requests returned HTTP 503 during repository-list troubleshooting. The workflow reapplies the raw catalog URL after `skystream deploy`.
 - `latest-vietnamese-adult-site.js` has opt-in recommendation parsing and VideoObject microdata extraction for the nine targeted plugins; keep these options off elsewhere unless verified.
 - HotSexVietnam, Viet69Dev, and SexVietTuyenChon currently return HLS playlists whose first segments are PNG images from `p16/p19-ad-site-sign-sg.tiktokcdn.com`; this is an upstream invalid source, not a plugin URL-parsing issue.
+- Related-video support is opt-in in the shared Vietnamese-site helpers; plugin detail parsers use their existing card parsers and exclude the current item before returning recommendations.
+- Beeg video items carry their source tag slug in the opaque item URL so the detail loader can request same-tag recommendations without guessing a category.

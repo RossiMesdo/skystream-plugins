@@ -1,13 +1,13 @@
 {
   "packageName": "dev.codex.xnxx",
   "name": "XNXX",
-  "version": 1,
+  "version": 2,
   "baseUrl": "https://www.xnxx.com",
   "domains": [
     { "name": "www.xnxx.com", "url": "https://www.xnxx.com" }
   ],
-  "description": "XNXX video provider",
-  "authors": ["Codex"],
+  "description": "XNXX video provider (fix 2026-12-01)",
+  "authors": ["Codex", "Claude-A"],
   "languages": ["en"],
   "categories": ["Movie"],
   "isAdult": true

@@ -1,13 +1,13 @@
 {
   "packageName": "dev.claudea.memojav",
   "name": "MemoJav",
-  "version": 3,
+  "version": 4,
   "baseUrl": "https://memojav.org",
   "domains": [
     { "name": "memojav.org", "url": "https://memojav.org" },
     { "name": "memojav.com", "url": "https://memojav.com" }
   ],
-  "description": "MemoJav Japanese adult videos (fix 2026-11-29)",
+  "description": "MemoJav Japanese adult videos (fix 2026-12-01)MemoJav Japanese adult videos (fix 2026-11-29)",
   "authors": ["Claude-A"],
   "languages": ["en"],
   "categories": ["Movie"],

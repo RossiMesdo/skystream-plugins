@@ -122,6 +122,7 @@
             if (!title || !posterUrl) {
                 throw new Error("Missing video title or poster");
             }
+            const recommendations = parseItems(doc).filter(item => item.url !== url).slice(0, 20);
             cb({
                 success: true,
                 data: new MultimediaItem({
@@ -132,6 +133,7 @@
                     isAdult: true,
                     contentRating: "18+",
                     description,
+                    recommendations: recommendations.length ? recommendations : undefined,
                     episodes: [new Episode({ name: title, url, season: 1, episode: 1 })]
                 })
             });

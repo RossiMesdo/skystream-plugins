@@ -1,9 +1,9 @@
 {
   "packageName": "dev.claudea.phe69",
   "name": "Phe69",
-  "version": 1,
+  "version": 2,
   "baseUrl": "https://phe69.surf",
-  "description": "Phe69 video provider (fix 2026-11-29)",
+  "description": "Phe69 video provider (fix 2026-12-01)Phe69 video provider (fix 2026-11-29)",
   "authors": ["Claude-A"],
   "languages": ["vi"],
   "categories": ["Movie"],

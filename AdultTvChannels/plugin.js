@@ -87,6 +87,7 @@
             const title = (doc.querySelector("h1")?.textContent || "").trim() || "Live Channel";
             const posterEl = doc.querySelector("figure.entry-thumb img");
             const posterUrl = posterEl ? fixUrl(posterEl.getAttribute("src")) : "";
+            const recommendations = parseChannels(doc).filter(item => item.url !== url).slice(0, 20);
 
             // Lấy iframe src — đây là player URL chứa M3U8
             const iframeSrc = fixUrl(doc.querySelector("iframe")?.getAttribute("src") || "");
@@ -98,6 +99,7 @@
                     url,
                     posterUrl,
                     type: "movie",
+                    recommendations: recommendations.length ? recommendations : undefined,
                     description: `18+ Adult TV Channel — ${title}`,
                     episodes: [
                         new Episode({

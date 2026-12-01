@@ -1,9 +1,9 @@
 {
   "packageName": "dev.claudea.pornone",
   "name": "PornOne",
-  "version": 2,
+  "version": 3,
   "baseUrl": "https://pornone.com",
-  "description": "PornOne video provider (fix 2026-11-30)",
+  "description": "PornOne video provider (fix 2026-12-01)PornOne video provider (fix 2026-11-30)",
   "authors": ["Claude-A"],
   "languages": ["vi"],
   "categories": ["Movie"],

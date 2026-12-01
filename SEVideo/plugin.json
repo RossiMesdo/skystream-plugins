@@ -1,12 +1,12 @@
 {
   "packageName": "dev.claudea.sevideo",
   "name": "SE.video",
-  "version": 1,
+  "version": 2,
   "baseUrl": "https://se.video",
   "domains": [
     { "name": "se.video", "url": "https://se.video" }
   ],
-  "description": "SE.video adult videos (fix 2026-11-29)",
+  "description": "SE.video adult videos (fix 2026-12-01)SE.video adult videos (fix 2026-11-29)",
   "authors": ["Claude-A"],
   "languages": ["en"],
   "categories": ["Movie"],

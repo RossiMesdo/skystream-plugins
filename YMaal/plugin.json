@@ -1,10 +1,10 @@
 {
   "packageName": "dev.ngochoanggod.ymaal",
   "name": "YMaal",
-  "version": 1,
+  "version": 2,
   "baseUrl": "https://ymaal.co",
-  "description": "Browse and stream videos from YMaal",
-  "authors": ["LordFA"],
+  "description": "Browse and stream videos from YMaal (fix 2026-12-01)",
+  "authors": ["LordFA", "Claude-A"],
   "languages": ["hi"],
   "categories": ["Movie"],
   "isAdult": true

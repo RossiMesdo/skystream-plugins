@@ -1,10 +1,10 @@
 {
   "packageName": "dev.lord.xvideos",
   "name": "XVideos",
-  "version": 3,
+  "version": 4,
   "baseUrl": "https://www.xvideos.com",
-  "description": "XVideos - Adult video streaming with full categories.",
-  "authors": ["Codex"],
+  "description": "XVideos - Adult video streaming with full categories. (fix 2026-12-01)",
+  "authors": ["Codex", "Claude-A"],
   "languages": ["en"],
   "categories": ["NSFW"],
   "isAdult": true,

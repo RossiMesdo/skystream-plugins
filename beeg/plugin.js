@@ -91,15 +91,17 @@
         { name: "Old Young", slug: "OldYoung" }
     ];
 
-    function videoToMultimediaItem(videoData, title, fileId) {
+    function videoToMultimediaItem(videoData, title, fileId, tagSlug) {
         const name = title || videoData.cd_value || "Unknown";
         const poster = `${THUMB_BASE}/videos/${fileId}/49.webp?size=480x270`;
-        const url = JSON.stringify({ type: "video", fileId: fileId, fileData: videoData });
+        const url = JSON.stringify({ type: "video", fileId: fileId, fileData: videoData, tagSlug });
         return new MultimediaItem({
             title: name,
             url: url,
             posterUrl: poster,
             type: "movie",
+            isAdult: true,
+            contentRating: "18+",
             headers: HEADERS
         });
     }
@@ -167,7 +169,7 @@
                         seen.add(fileId);
                         const first = dataArr[0];
                         if (first && first.cd_value) {
-                            items.push(videoToMultimediaItem(first, first.cd_value, fileId));
+                            items.push(videoToMultimediaItem(first, first.cd_value, fileId, cat.slug));
                         }
                     }
                     return { name: cat.name, items: items.slice(0, 48) };
@@ -211,6 +213,29 @@
                 const title = parsed.fileData?.cd_value || "Video";
                 const fileId = parsed.fileId;
                 const poster = `${THUMB_BASE}/videos/${fileId}/49.webp?size=480x270`;
+                const recommendations = [];
+                if (parsed.tagSlug) {
+                    try {
+                        const relatedVideos = await fetchTagVideos(parsed.tagSlug, 24, 0);
+                        const seen = new Set([fileId]);
+                        for (const entry of relatedVideos) {
+                            const file = entry.file || {};
+                            const relatedId = file.id;
+                            const firstData = file.data?.[0];
+                            if (!relatedId || seen.has(relatedId) || !firstData?.cd_value) continue;
+                            seen.add(relatedId);
+                            recommendations.push(videoToMultimediaItem(
+                                firstData,
+                                firstData.cd_value,
+                                relatedId,
+                                parsed.tagSlug
+                            ));
+                            if (recommendations.length >= 20) break;
+                        }
+                    } catch (error) {
+                        console.warn("Unable to load Beeg related videos:", error);
+                    }
+                }
                 const episode = new Episode({
                     name: title,
                     url: url,
@@ -224,6 +249,7 @@
                     posterUrl: poster,
                     type: "movie",
                     description: title,
+                    recommendations: recommendations.length ? recommendations : undefined,
                     episodes: [episode],
                     headers: HEADERS
                 });
@@ -265,7 +291,8 @@
                 const epUrl = JSON.stringify({
                     type: "video",
                     fileId: fileId,
-                    cd_value: firstData.cd_value
+                    cd_value: firstData.cd_value,
+                    tagSlug: slug
                 });
 
                 episodes.push(new Episode({

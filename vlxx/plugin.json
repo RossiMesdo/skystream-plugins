@@ -1,15 +1,15 @@
 {
   "packageName": "dev.lord.vlxx",
   "name": "Vlxx",
-  "version": 7,
+  "version": 8,
   "baseUrl": "https://vlxx.net",
   "domains": [
     { "name": "vlxx.net", "url": "https://vlxx.net" },
     { "name": "vlxx.sex", "url": "https://vlxx.sex" },
     { "name": "vlxx.moi", "url": "https://vlxx.moi" }
   ],
-  "description": "Vietnamese adult video provider",
-  "authors": ["Codex"],
+  "description": "Vietnamese adult video provider (fix 2026-12-01)",
+  "authors": ["Codex", "Claude-A"],
   "languages": ["vi"],
   "categories": ["NSFW"],
   "isAdult": true

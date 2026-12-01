@@ -69,8 +69,10 @@
             const poster = fixUrl(data?.thumbnailUrl || "");
             const streamUrl = fixUrl(data?.contentUrl || "");
             if (!title || !streamUrl) return cb({ success: false, errorCode: "PARSE_ERROR", message: "Missing title or contentUrl" });
+            const recommendations = parseItems(doc).filter(item => item.url !== url).slice(0, 20);
             cb({ success: true, data: new MultimediaItem({
                 title, url, posterUrl: poster, description: data.description || "", type: "movie",
+                recommendations: recommendations.length ? recommendations : undefined,
                 episodes: [{ name: "Play", url: streamUrl, season: 1, episode: 1, posterUrl: poster || undefined }]
             }) });
         } catch (e) {

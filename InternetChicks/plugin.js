@@ -64,7 +64,9 @@
             const poster = absolute(doc.querySelector("meta[property='og:image']")?.getAttribute("content") || "", url);
             const description = doc.querySelector("meta[property='og:description']")?.getAttribute("content")?.trim() || "";
             if (!title) return cb({ success: false, errorCode: "PARSE_ERROR", message: "Missing title" });
+            const recommendations = parseItems(doc).filter(item => item.url !== url).slice(0, 20);
             cb({ success: true, data: new MultimediaItem({ title, url, posterUrl: poster, description, type: "movie",
+                recommendations: recommendations.length ? recommendations : undefined,
                 episodes: [{ name: "Play", url, season: 1, episode: 1, posterUrl: poster || undefined }] }) });
         } catch (e) {
             cb({ success: false, errorCode: "PARSE_ERROR", message: String(e?.message || e) });
