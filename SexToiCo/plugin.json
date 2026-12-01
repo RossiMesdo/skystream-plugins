@@ -1,11 +1,17 @@
 {
   "packageName": "dev.claudea.sextoico",
   "name": "SexToiCo",
-  "version": 1,
+  "version": 2,
   "baseUrl": "https://x.sextoico.blog",
-  "description": "SexToiCo video provider (fix 2026-11-29)",
-  "authors": ["Claude-A"],
-  "languages": ["vi"],
-  "categories": ["Movie"],
+  "description": "SexToiCo video provider (fix 2026-12-01)",
+  "authors": [
+    "Claude-A"
+  ],
+  "languages": [
+    "vi"
+  ],
+  "categories": [
+    "Movie"
+  ],
   "isAdult": true
 }
