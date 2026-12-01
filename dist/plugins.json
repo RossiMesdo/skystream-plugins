@@ -2,12 +2,11 @@
   {
     "packageName": "dev.lord.123av",
     "name": "123AV",
-    "version": 3,
+    "version": 2,
     "baseUrl": "https://123av.com",
-    "description": "123AV Japanese video provider (fix 2026-12-01)",
+    "description": "123AV Japanese video provider",
     "authors": [
-      "Codex",
-      "Claude-A"
+      "Codex"
     ],
     "languages": [
       "en",
@@ -40,9 +39,9 @@
   {
     "packageName": "dev.claudea.threexchina",
     "name": "3xChina",
-    "version": 3,
+    "version": 2,
     "baseUrl": "https://3xchina.page",
-    "description": "3xChina Chinese adult videos (fix 2026-12-01)3xChina Chinese adult videos (fix 2026-11-29)",
+    "description": "3xChina Chinese adult videos (fix 2026-11-29)",
     "authors": [
       "Claude-A"
     ],
@@ -59,12 +58,11 @@
   {
     "packageName": "dev.lord.adulttvchannels",
     "name": "AdultTvChannels",
-    "version": 2,
+    "version": 1,
     "baseUrl": "https://adult-tv-channels.com",
-    "description": "Adult TV Channels - Live adult TV channels stream (fix 2026-12-01)",
+    "description": "Adult TV Channels - Live adult TV channels stream",
     "authors": [
-      "Lord",
-      "Claude-A"
+      "Lord"
     ],
     "languages": [
       "en"
@@ -78,9 +76,9 @@
   {
     "packageName": "dev.claudea.bigporn",
     "name": "BigPorn",
-    "version": 3,
+    "version": 2,
     "baseUrl": "https://bigporn.com",
-    "description": "BigPorn Vietnamese video provider (fix 2026-12-01)BigPorn Vietnamese video provider (fix 2026-11-30)",
+    "description": "BigPorn Vietnamese video provider (fix 2026-11-30)",
     "authors": [
       "Claude-A"
     ],
@@ -168,9 +166,9 @@
   {
     "packageName": "dev.claudea.hqpornsearch",
     "name": "HQ Porn Search",
-    "version": 3,
+    "version": 2,
     "baseUrl": "https://hqpornsearch.com",
-    "description": "HQ Porn Search Vietnamese video provider (fix 2026-12-01)HQ Porn Search Vietnamese video provider (fix 2026-11-30)",
+    "description": "HQ Porn Search Vietnamese video provider (fix 2026-11-30)",
     "authors": [
       "Claude-A"
     ],
@@ -186,7 +184,7 @@
   {
     "packageName": "dev.lord.heovl",
     "name": "HeoVL",
-    "version": 3,
+    "version": 2,
     "baseUrl": "https://heovl.im",
     "domains": [
       {
@@ -206,10 +204,9 @@
         "url": "https://heovl.cx"
       }
     ],
-    "description": "Vietnamese adult video provider (fix 2026-12-01)",
+    "description": "Vietnamese adult video provider",
     "authors": [
-      "Codex",
-      "Claude-A"
+      "Codex"
     ],
     "languages": [
       "vi"
@@ -259,12 +256,11 @@
   {
     "packageName": "dev.lord.internetchicks",
     "name": "InternetChicks",
-    "version": 6,
+    "version": 5,
     "baseUrl": "https://internetchicks.com",
-    "description": "Browse and stream InternetChicks videos (fix 2026-12-01)",
+    "description": "Browse and stream InternetChicks videos",
     "authors": [
-      "Codex",
-      "Claude-A"
+      "Codex"
     ],
     "languages": [
       "en"
@@ -278,9 +274,9 @@
   {
     "packageName": "dev.claudea.javdb",
     "name": "JavDB",
-    "version": 2,
+    "version": 1,
     "baseUrl": "https://javdb.com",
-    "description": "JavDB adult video catalog and magnet provider (fix 2026-12-01)JavDB adult video catalog and magnet provider (fix 2026-11-29)",
+    "description": "JavDB adult video catalog and magnet provider (fix 2026-11-29)",
     "authors": [
       "Claude-A"
     ],
@@ -327,9 +323,9 @@
   {
     "packageName": "dev.claudea.javopen",
     "name": "JavOpen",
-    "version": 3,
+    "version": 2,
     "baseUrl": "https://javopen.co",
-    "description": "JavOpen Japanese adult video provider (fix 2026-12-01)JavOpen Japanese adult video provider (fix 2026-11-29)",
+    "description": "JavOpen Japanese adult video provider (fix 2026-11-29)",
     "authors": [
       "Claude-A"
     ],
@@ -363,9 +359,9 @@
   {
     "packageName": "dev.claudea.kanav",
     "name": "KanAV",
-    "version": 3,
+    "version": 2,
     "baseUrl": "https://kanav.so",
-    "description": "KanAV Japanese and Chinese AV catalog (fix 2026-12-01)KanAV Japanese and Chinese AV catalog (fix 2026-11-29)",
+    "description": "KanAV Japanese and Chinese AV catalog (fix 2026-11-29)",
     "authors": [
       "Claude-A"
     ],
@@ -418,12 +414,11 @@
   {
     "packageName": "dev.ngochoanggod.longvideos",
     "name": "Longvideos",
-    "version": 2,
+    "version": 1,
     "baseUrl": "https://www.longvideos.xxx",
-    "description": "Browse and stream Longvideos (fix 2026-12-01)",
+    "description": "Browse and stream Longvideos",
     "authors": [
-      "LordFA",
-      "Claude-A"
+      "LordFA"
     ],
     "languages": [
       "en"
@@ -437,9 +432,9 @@
   {
     "packageName": "dev.claudea.mesex",
     "name": "MeSex",
-    "version": 3,
+    "version": 2,
     "baseUrl": "https://mesex.tv",
-    "description": "MeSex video provider (fix 2026-12-01)MeSex video provider (fix 2026-11-30)",
+    "description": "MeSex video provider (fix 2026-11-30)",
     "authors": [
       "Claude-A"
     ],
@@ -455,7 +450,7 @@
   {
     "packageName": "dev.claudea.memojav",
     "name": "MemoJav",
-    "version": 4,
+    "version": 3,
     "baseUrl": "https://memojav.org",
     "domains": [
       {
@@ -467,7 +462,7 @@
         "url": "https://memojav.com"
       }
     ],
-    "description": "MemoJav Japanese adult videos (fix 2026-12-01)MemoJav Japanese adult videos (fix 2026-11-29)",
+    "description": "MemoJav Japanese adult videos (fix 2026-11-29)",
     "authors": [
       "Claude-A"
     ],
@@ -483,7 +478,7 @@
   {
     "packageName": "dev.lord.missav",
     "name": "MissAV",
-    "version": 9,
+    "version": 8,
     "baseUrl": "https://missav.ws",
     "domains": [
       {
@@ -499,7 +494,7 @@
         "url": "https://missav123.com"
       }
     ],
-    "description": "Japanese adult video with subtitles (fix 2026-12-01)Japanese adult video with subtitles (fix 2026-11-29)",
+    "description": "Japanese adult video with subtitles (fix 2026-11-29)",
     "authors": [
       "Codex",
       "Claude-A"
@@ -517,9 +512,9 @@
   {
     "packageName": "dev.claudea.phe69",
     "name": "Phe69",
-    "version": 2,
+    "version": 1,
     "baseUrl": "https://phe69.surf",
-    "description": "Phe69 video provider (fix 2026-12-01)Phe69 video provider (fix 2026-11-29)",
+    "description": "Phe69 video provider (fix 2026-11-29)",
     "authors": [
       "Claude-A"
     ],
@@ -535,9 +530,9 @@
   {
     "packageName": "dev.claudea.phevkl",
     "name": "PheVKL",
-    "version": 2,
+    "version": 1,
     "baseUrl": "https://phevkl.loan",
-    "description": "PheVKL video provider (fix 2026-12-01)PheVKL video provider (fix 2026-11-29)",
+    "description": "PheVKL video provider (fix 2026-11-29)",
     "authors": [
       "Claude-A"
     ],
@@ -553,12 +548,11 @@
   {
     "packageName": "dev.lord.porn4fans",
     "name": "Porn4fans",
-    "version": 4,
+    "version": 3,
     "baseUrl": "https://www.porn4fans.com",
-    "description": "Browse and stream Porn4fans videos (fix 2026-12-01)",
+    "description": "Browse and stream Porn4fans videos",
     "authors": [
-      "Codex",
-      "Claude-A"
+      "Codex"
     ],
     "languages": [
       "en"
@@ -590,9 +584,9 @@
   {
     "packageName": "dev.claudea.pornone",
     "name": "PornOne",
-    "version": 3,
+    "version": 2,
     "baseUrl": "https://pornone.com",
-    "description": "PornOne video provider (fix 2026-12-01)PornOne video provider (fix 2026-11-30)",
+    "description": "PornOne video provider (fix 2026-11-30)",
     "authors": [
       "Claude-A"
     ],
@@ -608,12 +602,11 @@
   {
     "packageName": "dev.ngochoanggod.pornmz",
     "name": "Pornmz",
-    "version": 5,
+    "version": 4,
     "baseUrl": "https://pornmz.com",
-    "description": "Browse and stream Pornmz videos (fix 2026-12-01)",
+    "description": "Browse and stream Pornmz videos",
     "authors": [
-      "Codex",
-      "Claude-A"
+      "Codex"
     ],
     "languages": [
       "en"
@@ -627,9 +620,9 @@
   {
     "packageName": "dev.claudea.rapelust",
     "name": "RapeLust",
-    "version": 2,
+    "version": 1,
     "baseUrl": "https://rapelust.com",
-    "description": "RapeLust adult video provider (fix 2026-12-01)RapeLust adult video provider (fix 2026-11-29)",
+    "description": "RapeLust adult video provider (fix 2026-11-29)",
     "authors": [
       "Claude-A"
     ],
@@ -645,7 +638,7 @@
   {
     "packageName": "dev.lord.rphang",
     "name": "Rphang",
-    "version": 4,
+    "version": 3,
     "baseUrl": "https://rphang.land",
     "domains": [
       {
@@ -665,7 +658,7 @@
         "url": "https://rphang.net"
       }
     ],
-    "description": "Rphang video forum (fix 2026-12-01)Rphang video forum (fix 2026-11-28)",
+    "description": "Rphang video forum (fix 2026-11-28)",
     "authors": [
       "Codex",
       "Claude-A"
@@ -700,7 +693,7 @@
   {
     "packageName": "dev.claudea.sevideo",
     "name": "SE.video",
-    "version": 2,
+    "version": 1,
     "baseUrl": "https://se.video",
     "domains": [
       {
@@ -708,7 +701,7 @@
         "url": "https://se.video"
       }
     ],
-    "description": "SE.video adult videos (fix 2026-12-01)SE.video adult videos (fix 2026-11-29)",
+    "description": "SE.video adult videos (fix 2026-11-29)",
     "authors": [
       "Claude-A"
     ],
@@ -760,9 +753,9 @@
   {
     "packageName": "dev.claudea.sexvietnew",
     "name": "SexVietNew",
-    "version": 2,
+    "version": 1,
     "baseUrl": "https://sexvietnew.email",
-    "description": "SexVietNew video provider (fix 2026-12-01)SexVietNew video provider (fix 2026-11-29)",
+    "description": "SexVietNew video provider (fix 2026-11-29)",
     "authors": [
       "Claude-A"
     ],
@@ -832,12 +825,11 @@
   {
     "packageName": "dev.ngochoanggod.trendyporn",
     "name": "TrendyPorn",
-    "version": 2,
+    "version": 1,
     "baseUrl": "https://www.trendyporn.com",
-    "description": "Browse and stream TrendyPorn videos (fix 2026-12-01)",
+    "description": "Browse and stream TrendyPorn videos",
     "authors": [
-      "LordFA",
-      "Claude-A"
+      "LordFA"
     ],
     "languages": [
       "en"
@@ -851,7 +843,7 @@
   {
     "packageName": "dev.lord.uncut99",
     "name": "Uncut99",
-    "version": 6,
+    "version": 5,
     "baseUrl": "https://uncut99.me",
     "domains": [
       {
@@ -863,10 +855,9 @@
         "url": "https://uncut99.com"
       }
     ],
-    "description": "Browse and stream Uncut99 videos (fix 2026-12-01)",
+    "description": "Browse and stream Uncut99 videos",
     "authors": [
-      "Codex",
-      "Claude-A"
+      "Codex"
     ],
     "languages": [
       "hi"
@@ -880,9 +871,9 @@
   {
     "packageName": "dev.claudea.vipwank",
     "name": "VIPWank",
-    "version": 3,
+    "version": 2,
     "baseUrl": "https://vipwank.com",
-    "description": "VIPWank Vietnamese video provider (fix 2026-12-01)VIPWank Vietnamese video provider (fix 2026-11-30)",
+    "description": "VIPWank Vietnamese video provider (fix 2026-11-30)",
     "authors": [
       "Claude-A"
     ],
@@ -898,7 +889,7 @@
   {
     "packageName": "dev.codex.viet69",
     "name": "Viet69",
-    "version": 5,
+    "version": 4,
     "baseUrl": "https://viet69.be",
     "domains": [
       {
@@ -906,7 +897,7 @@
         "url": "https://viet69.be"
       }
     ],
-    "description": "Vietnamese video provider (fix 2026-12-01)Vietnamese video provider (fix 2026-11-28)",
+    "description": "Vietnamese video provider (fix 2026-11-28)",
     "authors": [
       "Codex",
       "Claude-A"
@@ -941,9 +932,9 @@
   {
     "packageName": "dev.claudea.vietnamporn",
     "name": "Vietnamporn",
-    "version": 3,
+    "version": 2,
     "baseUrl": "https://vietnamporn.net",
-    "description": "Vietnamporn video provider (fix 2026-12-01)Vietnamporn video provider (fix 2026-11-30)",
+    "description": "Vietnamporn video provider (fix 2026-11-30)",
     "authors": [
       "Claude-A"
     ],
@@ -959,7 +950,7 @@
   {
     "packageName": "dev.claudea.vnshow",
     "name": "VnShow",
-    "version": 2,
+    "version": 1,
     "baseUrl": "https://s1.vnchich.vip",
     "domains": [
       {
@@ -967,7 +958,7 @@
         "url": "https://s1.vnchich.vip"
       }
     ],
-    "description": "VnShow Vietnamese adult video provider (fix 2026-12-01)VnShow Vietnamese adult video provider (fix 2026-11-29)",
+    "description": "VnShow Vietnamese adult video provider (fix 2026-11-29)",
     "authors": [
       "Claude-A"
     ],
@@ -983,12 +974,11 @@
   {
     "packageName": "dev.lord.whoreshub",
     "name": "Whoreshub",
-    "version": 2,
+    "version": 1,
     "baseUrl": "https://www.whoreshub.com",
-    "description": "Browse and stream Whoreshub videos (fix 2026-12-01)",
+    "description": "Browse and stream Whoreshub videos",
     "authors": [
-      "LordFA",
-      "Claude-A"
+      "LordFA"
     ],
     "languages": [
       "en"
@@ -1020,7 +1010,7 @@
   {
     "packageName": "dev.codex.xnxx",
     "name": "XNXX",
-    "version": 2,
+    "version": 1,
     "baseUrl": "https://www.xnxx.com",
     "domains": [
       {
@@ -1028,10 +1018,9 @@
         "url": "https://www.xnxx.com"
       }
     ],
-    "description": "XNXX video provider (fix 2026-12-01)",
+    "description": "XNXX video provider",
     "authors": [
-      "Codex",
-      "Claude-A"
+      "Codex"
     ],
     "languages": [
       "en"
@@ -1063,9 +1052,9 @@
   {
     "packageName": "dev.claudea.xviet69z",
     "name": "XViet69Z",
-    "version": 3,
+    "version": 2,
     "baseUrl": "https://x.viet69z.sex",
-    "description": "XViet69Z video provider (fix 2026-12-01)XViet69Z video provider (fix 2026-11-30)",
+    "description": "XViet69Z video provider (fix 2026-11-30)",
     "authors": [
       "Claude-A"
     ],
@@ -1081,9 +1070,9 @@
   {
     "packageName": "dev.claudea.xvietnamese",
     "name": "XVietnamese",
-    "version": 3,
+    "version": 2,
     "baseUrl": "https://xvietnamese.com",
-    "description": "XVietnamese video provider (fix 2026-12-01)XVietnamese video provider (fix 2026-11-30)",
+    "description": "XVietnamese video provider (fix 2026-11-30)",
     "authors": [
       "Claude-A"
     ],
@@ -1117,7 +1106,7 @@
   {
     "packageName": "dev.ngochoanggod.xmaza",
     "name": "Xmaza",
-    "version": 4,
+    "version": 3,
     "baseUrl": "https://xmaza.movie",
     "domains": [
       {
@@ -1129,10 +1118,9 @@
         "url": "https://xmaza.net"
       }
     ],
-    "description": "Browse and stream Xmaza videos (fix 2026-12-01)",
+    "description": "Browse and stream Xmaza videos",
     "authors": [
-      "Codex",
-      "Claude-A"
+      "Codex"
     ],
     "languages": [
       "hi"
@@ -1146,12 +1134,11 @@
   {
     "packageName": "dev.ngochoanggod.ymaal",
     "name": "YMaal",
-    "version": 2,
+    "version": 1,
     "baseUrl": "https://ymaal.co",
-    "description": "Browse and stream videos from YMaal (fix 2026-12-01)",
+    "description": "Browse and stream videos from YMaal",
     "authors": [
-      "LordFA",
-      "Claude-A"
+      "LordFA"
     ],
     "languages": [
       "hi"
@@ -1165,12 +1152,11 @@
   {
     "packageName": "dev.lord.yespornplease",
     "name": "YesPornPlease",
-    "version": 5,
+    "version": 4,
     "baseUrl": "https://yespornpleasexxx.com",
-    "description": "Browse and stream YesPornPlease videos (fix 2026-12-01)",
+    "description": "Browse and stream YesPornPlease videos",
     "authors": [
-      "Codex",
-      "Claude-A"
+      "Codex"
     ],
     "languages": [
       "en"
@@ -1201,12 +1187,11 @@
   {
     "packageName": "dev.lord.beeg",
     "name": "Beeg",
-    "version": 2,
+    "version": 1,
     "baseUrl": "https://beeg.com",
-    "description": "Beeg plugin (fix 2026-12-01)",
+    "description": "Beeg plugin",
     "authors": [
-      "Lord",
-      "Claude-A"
+      "Lord"
     ],
     "languages": [
       "en"
@@ -1214,7 +1199,6 @@
     "categories": [
       "Movie"
     ],
-    "isAdult": true,
     "url": "https://cdn.jsdelivr.net/gh/RossiMesdo/skystream-plugins@main/dist/dev.lord.beeg.sky"
   },
   {
@@ -1238,7 +1222,7 @@
   {
     "packageName": "dev.lord.vlxx",
     "name": "Vlxx",
-    "version": 8,
+    "version": 7,
     "baseUrl": "https://vlxx.net",
     "domains": [
       {
@@ -1254,10 +1238,9 @@
         "url": "https://vlxx.moi"
       }
     ],
-    "description": "Vietnamese adult video provider (fix 2026-12-01)",
+    "description": "Vietnamese adult video provider",
     "authors": [
-      "Codex",
-      "Claude-A"
+      "Codex"
     ],
     "languages": [
       "vi"
@@ -1337,12 +1320,11 @@
   {
     "packageName": "dev.lord.xvideos",
     "name": "XVideos",
-    "version": 4,
+    "version": 3,
     "baseUrl": "https://www.xvideos.com",
-    "description": "XVideos - Adult video streaming with full categories. (fix 2026-12-01)",
+    "description": "XVideos - Adult video streaming with full categories.",
     "authors": [
-      "Codex",
-      "Claude-A"
+      "Codex"
     ],
     "languages": [
       "en"
@@ -1370,12 +1352,11 @@
   {
     "packageName": "dev.lord.yanhh3d",
     "name": "YanHH3D",
-    "version": 3,
+    "version": 2,
     "baseUrl": "https://yanhh3d.ee",
-    "description": "Hoạt hình 3D Trung Quốc Thuyết Minh VietSub 4K - Tu Tiên, Kiếm Hiệp, Tiên Hiệp... (fix 2026-12-01)",
+    "description": "Hoạt hình 3D Trung Quốc Thuyết Minh VietSub 4K - Tu Tiên, Kiếm Hiệp, Tiên Hiệp...",
     "authors": [
-      "Lord",
-      "Claude-A"
+      "Lord"
     ],
     "languages": [
       "vi"
@@ -1383,7 +1364,6 @@
     "categories": [
       "Anime"
     ],
-    "isAdult": true,
     "url": "https://cdn.jsdelivr.net/gh/RossiMesdo/skystream-plugins@main/dist/dev.lord.yanhh3d.sky"
   }
 ]
