@@ -1,18 +1,16 @@
 {
   "packageName": "dev.lord.beeg",
   "name": "Beeg",
-  "version": 2,
+  "version": 1,
   "baseUrl": "https://beeg.com",
-  "description": "Beeg plugin (fix 2026-12-01)",
+  "description": "Beeg plugin",
   "authors": [
-    "Lord",
-    "Claude-A"
+    "Lord"
   ],
   "languages": [
     "en"
   ],
   "categories": [
     "Movie"
-  ],
-  "isAdult": true
+  ]
 }

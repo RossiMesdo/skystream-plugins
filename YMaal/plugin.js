@@ -64,12 +64,10 @@
             const title = doc.querySelector("h1.video-title")?.textContent?.trim() || "YMaal";
             const description = doc.querySelector("div.description")?.textContent?.replace(/^\s*Description\s*/i, "").trim() || "";
             const poster = fixUrl(doc.querySelector("meta[property^='og:image']")?.getAttribute("content") || "");
-            const recommendations = parseItems(doc).filter(item => item.url !== url).slice(0, 20);
             cb({
                 success: true,
                 data: new MultimediaItem({
                     title, url, posterUrl: poster, description, type: "movie",
-                    recommendations: recommendations.length ? recommendations : undefined,
                     episodes: [{ name: "Play", url, season: 1, episode: 1, posterUrl: poster || undefined }]
                 })
             });

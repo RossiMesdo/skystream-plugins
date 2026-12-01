@@ -209,7 +209,6 @@
                 || doc.querySelector("meta[property='og:image']")?.getAttribute("content")
             );
             const description = doc.querySelector("meta[property='og:description']")?.getAttribute("content")?.trim() || "";
-            const recommendations = parseItems(doc).filter(item => item.url !== url).slice(0, 20);
 
             cb({
                 success: true,
@@ -221,7 +220,6 @@
                     type: "movie",
                     isAdult: true,
                     contentRating: "18+",
-                    recommendations: recommendations.length ? recommendations : undefined,
                     episodes: [new Episode({
                         name: title,
                         url,

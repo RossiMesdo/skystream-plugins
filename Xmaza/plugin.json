@@ -1,14 +1,14 @@
 {
   "packageName": "dev.ngochoanggod.xmaza",
   "name": "Xmaza",
-  "version": 4,
+  "version": 3,
   "baseUrl": "https://xmaza.movie",
   "domains": [
     { "name": "xmaza.movie", "url": "https://xmaza.movie" },
     { "name": "xmaza.net", "url": "https://xmaza.net" }
   ],
-  "description": "Browse and stream Xmaza videos (fix 2026-12-01)",
-  "authors": ["Codex", "Claude-A"],
+  "description": "Browse and stream Xmaza videos",
+  "authors": ["Codex"],
   "languages": ["hi"],
   "categories": ["Movie"],
   "isAdult": true

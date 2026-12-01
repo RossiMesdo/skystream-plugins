@@ -114,20 +114,6 @@
 
             const videoUrl = getVideoUrl(video) || url;
             const posterUrl = getPosterUrl(video);
-            let recommendations = [];
-            try {
-                const related = await fetchJson(buildApiUrl("search/videos", {
-                    search: title,
-                    count: 24,
-                    sort: "-publishedAt",
-                    nsfw: "both"
-                }));
-                recommendations = parseItems(related.data)
-                    .filter(item => getVideoId(item.url) !== id)
-                    .slice(0, 20);
-            } catch (error) {
-                console.warn("Unable to load VnShow related videos:", error);
-            }
             cb({
                 success: true,
                 data: new MultimediaItem({
@@ -139,7 +125,6 @@
                     duration: video.duration ? Math.ceil(video.duration / 60) : undefined,
                     isAdult: true,
                     contentRating: "18+",
-                    recommendations: recommendations.length ? recommendations : undefined,
                     episodes: [new Episode({
                         name: title,
                         url: videoUrl,

@@ -1,10 +1,10 @@
 {
   "packageName": "dev.lord.porn4fans",
   "name": "Porn4fans",
-  "version": 4,
+  "version": 3,
   "baseUrl": "https://www.porn4fans.com",
-  "description": "Browse and stream Porn4fans videos (fix 2026-12-01)",
-  "authors": ["Codex", "Claude-A"],
+  "description": "Browse and stream Porn4fans videos",
+  "authors": ["Codex"],
   "languages": ["en"],
   "categories": ["Movie"],
   "isAdult": true

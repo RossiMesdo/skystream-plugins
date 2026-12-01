@@ -1,10 +1,10 @@
 {
   "packageName": "dev.lord.whoreshub",
   "name": "Whoreshub",
-  "version": 2,
+  "version": 1,
   "baseUrl": "https://www.whoreshub.com",
-  "description": "Browse and stream Whoreshub videos (fix 2026-12-01)",
-  "authors": ["LordFA", "Claude-A"],
+  "description": "Browse and stream Whoreshub videos",
+  "authors": ["LordFA"],
   "languages": ["en"],
   "categories": ["Movie"],
   "isAdult": true

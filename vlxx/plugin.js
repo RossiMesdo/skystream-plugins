@@ -80,12 +80,10 @@
             const title = container?.querySelector("h2")?.textContent?.trim() || "VLXX Video";
             const description = container?.querySelector("div.video-description")?.textContent?.trim() || "";
             const poster = fixUrl(doc.querySelector("meta[property='og:image']")?.getAttribute("content") || "");
-            const recommendations = parseItems(doc).filter(item => item.url !== url).slice(0, 20);
             cb({
                 success: true,
                 data: new MultimediaItem({
                     title, url, posterUrl: poster, type: "movie", description,
-                    recommendations: recommendations.length ? recommendations : undefined,
                     episodes: [new Episode({ name: "Play", url, season: 1, episode: 1, posterUrl: poster || undefined })]
                 })
             });

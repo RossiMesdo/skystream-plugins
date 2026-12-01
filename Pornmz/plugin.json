@@ -1,10 +1,10 @@
 {
   "packageName": "dev.ngochoanggod.pornmz",
   "name": "Pornmz",
-  "version": 5,
+  "version": 4,
   "baseUrl": "https://pornmz.com",
-  "description": "Browse and stream Pornmz videos (fix 2026-12-01)",
-  "authors": ["Codex", "Claude-A"],
+  "description": "Browse and stream Pornmz videos",
+  "authors": ["Codex"],
   "languages": ["en"],
   "categories": ["Movie"],
   "isAdult": true

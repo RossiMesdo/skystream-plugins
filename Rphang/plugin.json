@@ -1,7 +1,7 @@
 {
   "packageName": "dev.lord.rphang",
   "name": "Rphang",
-  "version": 4,
+  "version": 3,
   "baseUrl": "https://rphang.land",
   "domains": [
     { "name": "rphang.land", "url": "https://rphang.land" },
@@ -9,7 +9,7 @@
     { "name": "rphang.vip", "url": "https://rphang.vip" },
     { "name": "rphang.net", "url": "https://rphang.net" }
   ],
-  "description": "Rphang video forum (fix 2026-12-01)Rphang video forum (fix 2026-11-28)",
+  "description": "Rphang video forum (fix 2026-11-28)",
   "authors": ["Codex", "Claude-A"],
   "languages": ["vi"],
   "categories": ["Movie"],

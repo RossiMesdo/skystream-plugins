@@ -1,10 +1,10 @@
 {
   "packageName": "dev.ngochoanggod.trendyporn",
   "name": "TrendyPorn",
-  "version": 2,
+  "version": 1,
   "baseUrl": "https://www.trendyporn.com",
-  "description": "Browse and stream TrendyPorn videos (fix 2026-12-01)",
-  "authors": ["LordFA", "Claude-A"],
+  "description": "Browse and stream TrendyPorn videos",
+  "authors": ["LordFA"],
   "languages": ["en"],
   "categories": ["Movie"],
   "isAdult": true

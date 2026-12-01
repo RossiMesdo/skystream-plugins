@@ -1,10 +1,10 @@
 {
   "packageName": "dev.ngochoanggod.longvideos",
   "name": "Longvideos",
-  "version": 2,
+  "version": 1,
   "baseUrl": "https://www.longvideos.xxx",
-  "description": "Browse and stream Longvideos (fix 2026-12-01)",
-  "authors": ["LordFA", "Claude-A"],
+  "description": "Browse and stream Longvideos",
+  "authors": ["LordFA"],
   "languages": ["en"],
   "categories": ["Movie"],
   "isAdult": true

@@ -162,7 +162,6 @@
 
             const tags = [];
             const cast = [];
-            const recommendations = parseItems(doc).filter(item => item.url !== url).slice(0, 20);
             doc.querySelectorAll("div.text-secondary").forEach(div => {
                 const text = div.textContent.toLowerCase();
                 if (text.includes("genre")) {
@@ -189,7 +188,6 @@
                     year,
                     tags: tags.length ? tags : undefined,
                     cast: cast.length ? cast : undefined,
-                    recommendations: recommendations.length ? recommendations : undefined,
                     episodes: [
                         new Episode({
                             name: "Play",
