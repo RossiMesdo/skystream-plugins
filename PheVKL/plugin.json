@@ -2,7 +2,7 @@
   "packageName": "dev.claudea.phevkl",
   "name": "PheVKL",
   "version": 1,
-  "baseUrl": "https://phevkl.loan",
+  "baseUrl": "https://phevkl.digital",
   "description": "PheVKL video provider (fix 2026-11-29)",
   "authors": ["Claude-A"],
   "languages": ["vi"],
